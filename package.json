@@ -1,0 +1,13 @@
+{
+  "name": "smartcross",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && (mvnw.cmd dependency:resolve || ./mvnw dependency:resolve) && npm --prefix frontend ci",
+    "dev:backend": "cd backend && (mvnw.cmd spring-boot:run || ./mvnw spring-boot:run)",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "cd backend && (mvnw.cmd spring-boot:run || ./mvnw spring-boot:run)",
+    "build": "cd backend && (mvnw.cmd clean package -DskipTests || ./mvnw clean package -DskipTests) && npm --prefix frontend run build",
+    "test": "cd backend && (mvnw.cmd test || ./mvnw test)"
+  }
+}
