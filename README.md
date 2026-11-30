@@ -263,22 +263,6 @@ stateDiagram-v2
 
 ---
 
-## 📤 Push to GitHub
-
-<details>
-<summary><b>Ready-to-run Git commands</b></summary>
-
-This repository already includes a `.gitignore` that excludes `backend/target/`, `frontend/node_modules/`, `.env`, `tools/`, and logs.
-
-```bash
-git add .
-git commit -m "Initial commit: SmartCross (Java Backend, React Frontend, MongoDB Database)"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-</details>
 
 ---
 
