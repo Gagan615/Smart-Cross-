@@ -1,0 +1,22 @@
+# Standalone MongoDB service for local development
+# Usage: docker compose -f database/docker-compose.db.yml up -d
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: smartcross-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: smartcross
+    volumes:
+      - smartcross_mongo_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartcross_mongo_data:
